@@ -1,0 +1,27 @@
+import java.util.Scanner;
+
+public class FirstNonRepeat {
+
+    public static char firstNonRepeating(String str) {
+        int[] freq = new int[256];
+        int length = 0;
+        try {
+            while(true) {
+                str.charAt(length);
+                length++;
+            }
+        } catch(StringIndexOutOfBoundsException e) {}
+        for(int i=0;i<length;i++) freq[str.charAt(i)]++;
+        for(int i=0;i<length;i++) if(freq[str.charAt(i)]==1) return str.charAt(i);
+        return '\0';
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String input = sc.nextLine();
+        char result = firstNonRepeating(input);
+        if(result!='\0') System.out.println("First non-repeating character: "+result);
+        else System.out.println("No non-repeating character found");
+        sc.close();
+    }
+}
